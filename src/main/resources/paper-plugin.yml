@@ -1,0 +1,84 @@
+name: uxmParkour
+version: '${version}'
+main: com.uxplima.parkour.bootstrap.ParkourPlugin
+loader: com.uxplima.parkour.bootstrap.ParkourLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'An endless parkour that generates itself in front of the player.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    floodgate:
+      load: BEFORE
+      required: false
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    VaultUnlocked:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    EcoBits:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmparkour.language:
+    description: 'Read this plugin in a language of your own.'
+    default: true
+  uxmparkour.admin.language:
+    description: Set or clear the language another player reads
+    default: op
+  uxmparkour.play:
+    description: Run a course, and read your own times
+    default: true
+
+  uxmparkour.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+  uxmparkour.admin.create:
+    description: Make a course
+    default: op
+  uxmparkour.admin.delete:
+    description: Take a course away
+    default: op
+  uxmparkour.admin.reset:
+    description: Take a runner off the record and every board
+    default: op
+  uxmparkour.admin.edit:
+    description: Change a course, its checkpoints and its rewards
+    default: op
+  uxmparkour.admin.build:
+    description: Build inside a course area while it is protected
+    default: op
+  uxmparkour.admin.list:
+    description: Read which courses there are
+    default: op
+  uxmparkour.admin.tp:
+    description: Go to a course
+    default: op
+  uxmparkour.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmparkour.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmparkour.admin.reload:
+    description: Read the configuration and the courses again
+    default: op
