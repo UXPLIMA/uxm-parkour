@@ -38,7 +38,7 @@ import com.uxplima.uxmlib.text.language.LanguageNames;
 import com.uxplima.uxmlib.text.language.LanguageSettings;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = ParkourCommand.KEY, fallbackName = "parkour", description = "Play the endless parkour")
+@FromConfig(value = ParkourCommand.KEY, fallbackName = "parkour", description = "Start a run")
 public final class ParkourCommand {
 
     public static final String KEY = "parkour";
@@ -97,7 +97,7 @@ public final class ParkourCommand {
         report(player, outcome);
     }
 
-    @FromConfig(value = "leave", fallbackName = "leave", description = "Stop the run you are on")
+    @FromConfig(value = "leave", fallbackName = "leave", description = "Stop your run")
     @Permission("uxmparkour.play")
     @PlayerOnly
     public void leave(Sender sender) {
@@ -109,7 +109,7 @@ public final class ParkourCommand {
         }
     }
 
-    @FromConfig(value = "restart", fallbackName = "restart", description = "Start the run again from the first jump")
+    @FromConfig(value = "restart", fallbackName = "restart", description = "Start your run again")
     @Permission("uxmparkour.play")
     @PlayerOnly
     public void restart(Sender sender) {
@@ -123,14 +123,14 @@ public final class ParkourCommand {
         }
     }
 
-    @FromConfig(value = "themes", fallbackName = "themes", description = "The themes this server has")
+    @FromConfig(value = "themes", fallbackName = "themes", description = "List the themes")
     @Permission("uxmparkour.play")
     @PlayerOnly
     public void themes(Sender sender) {
         menu.open(sender.player().orElseThrow());
     }
 
-    @FromConfig(value = "theme", fallbackName = "theme", description = "Choose the theme your runs are built from")
+    @FromConfig(value = "theme", fallbackName = "theme", description = "Choose the theme of your runs")
     @Permission("uxmparkour.play")
     @PlayerOnly
     public void theme(Sender sender, @Arg("theme") @SuggestUsing(SuggestionKeys.THEME) String theme) {
@@ -159,7 +159,7 @@ public final class ParkourCommand {
         }
     }
 
-    @FromConfig(value = "stats", fallbackName = "stats", description = "Your best run, your jumps and your total")
+    @FromConfig(value = "stats", fallbackName = "stats", description = "See your best run and your jumps")
     @Permission("uxmparkour.play")
     @PlayerOnly
     public void stats(Sender sender) {
@@ -180,7 +180,7 @@ public final class ParkourCommand {
                 Text.placeholder("runs", String.valueOf(profile.stats().totalRuns())));
     }
 
-    @FromConfig(value = "top", fallbackName = "top", description = "The leaderboard")
+    @FromConfig(value = "top", fallbackName = "top", description = "See the leaderboard")
     @Permission("uxmparkour.play")
     public void top(
             Sender sender,
@@ -254,10 +254,7 @@ public final class ParkourCommand {
         }
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @Permission("uxmparkour.language")
     @PlayerOnly
     public void language(Sender sender) {
@@ -269,10 +266,7 @@ public final class ParkourCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", availableLanguages(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @Permission("uxmparkour.language")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
@@ -298,10 +292,7 @@ public final class ParkourCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @Permission("uxmparkour.language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
@@ -316,7 +307,7 @@ public final class ParkourCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmparkour.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -328,7 +319,7 @@ public final class ParkourCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmparkour.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);
