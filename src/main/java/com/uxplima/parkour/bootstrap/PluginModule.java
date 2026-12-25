@@ -21,7 +21,6 @@ import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 
 import com.uxplima.parkour.adapter.ValueNames;
 import com.uxplima.parkour.adapter.inbound.command.AdminCommand;
-import com.uxplima.parkour.adapter.inbound.command.CommandLines;
 import com.uxplima.parkour.adapter.inbound.command.LanguageSuggestions;
 import com.uxplima.parkour.adapter.inbound.command.NameSuggestions;
 import com.uxplima.parkour.adapter.inbound.command.ParkourCommand;
@@ -81,6 +80,7 @@ import com.uxplima.uxmlib.board.BoardStore;
 import com.uxplima.uxmlib.board.SqlBoardStore;
 import com.uxplima.uxmlib.board.Standings;
 import com.uxplima.uxmlib.command.annotation.AnnotatedCommands;
+import com.uxplima.uxmlib.command.annotation.CommandMessages;
 import com.uxplima.uxmlib.command.annotation.ConfiguredCommands;
 import com.uxplima.uxmlib.command.annotation.ParamResolvers;
 import com.uxplima.uxmlib.command.annotation.annotations.FromConfig;
@@ -469,7 +469,7 @@ final class PluginModule {
             LanguageChoices languageChoices) {
         ConfiguredCommands commands = ConfiguredCommands.load(dataFolder.resolve("commands.conf"));
         ParamResolvers resolvers = ParamResolvers.withDefaults()
-                .messages(new CommandLines(messages))
+                .messages(CommandMessages.fromCatalogue(messages))
                 .locales(Objects.requireNonNull(resolver, "resolver"))
                 .replacer(FromConfig.class, commands.replacer())
                 .suggestions(LanguageSuggestions.KEY, new LanguageSuggestions(languageChoices))
